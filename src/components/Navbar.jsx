@@ -47,10 +47,19 @@ function Navbar({ isAuthenticated, onLogout, user }) {
 
         <li>
           <NavLink
+            to="/form-dasar"
+            className={({ isActive }) => (isActive ? "menu-aktif" : "")}
+          >
+            Form Dasar
+          </NavLink>
+        </li>
+
+        <li>
+          <NavLink
             to="/form-pengguna"
             className={({ isActive }) => (isActive ? "menu-aktif" : "")}
           >
-            Form
+            Form Zod
           </NavLink>
         </li>
 

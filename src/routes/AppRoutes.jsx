@@ -8,6 +8,7 @@ import About from "../pages/About";
 import Contact from "../pages/Contact";
 import Login from "../pages/login";
 import FormPengguna from "../pages/form/FormPengguna";
+import FormDasar from "../pages/form/FormDasar";
 import Dashboard from "../pages/dashboard/Dashboard";
 import Profile from "../pages/dashboard/Profile";
 import Setting from "../pages/dashboard/Setting";
@@ -66,6 +67,8 @@ function AppRoutes({
         <Route path="/contact" element={<Contact />} />
 
         <Route path="/produk/:id" element={<ProductDetail />} />
+
+        <Route path="/form-dasar" element={<FormDasar />} />
 
         <Route path="/form-pengguna" element={<FormPengguna />} />
 
