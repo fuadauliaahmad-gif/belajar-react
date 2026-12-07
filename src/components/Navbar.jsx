@@ -63,6 +63,24 @@ function Navbar({ isAuthenticated, onLogout, user }) {
           </NavLink>
         </li>
 
+        <li>
+          <NavLink
+            to="/user-form"
+            className={({ isActive }) => (isActive ? "menu-aktif" : "")}
+          >
+            User Form
+          </NavLink>
+        </li>
+
+        <li>
+          <NavLink
+            to="/users"
+            className={({ isActive }) => (isActive ? "menu-aktif" : "")}
+          >
+            Users API
+          </NavLink>
+        </li>
+
         {isAuthenticated ? (
           <>
             <li>

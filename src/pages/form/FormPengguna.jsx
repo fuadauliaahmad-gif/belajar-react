@@ -1,22 +1,20 @@
-
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { userSchema } from "../../schemas/userSchemas";
 
-// Aturan validasi menggunakan Zod
-const schemaForm = z.object({
-  nama: z.string().min(3, "Nama minimal 3 karakter"),
-  email: z.email("Format email tidak valid"),
-  usia: z.coerce
-    .number()
-    .min(17, "Usia minimal 17 tahun")
-    .max(100, "Usia maksimal 100 tahun"),
-  alamat: z.string().min(5, "Alamat minimal 5 karakter"),
-});
+function FieldError({ error }) {
+  if (!error) return null;
+  return (
+    <p style={{ color: "#ef4444", fontSize: "13px", margin: "4px 0 0" }}>
+      {error.message}
+    </p>
+  );
+}
 
 function FormPengguna() {
   const [isSuccess, setIsSuccess] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   const {
     register,
@@ -24,30 +22,38 @@ function FormPengguna() {
     reset,
     formState: { errors, isSubmitting },
   } = useForm({
-    resolver: zodResolver(schemaForm),
-    defaultValues: {
+    resolver: zodResolver(userSchema),
+    defaultValues:  {
       nama: "",
       email: "",
-      usia: "",
+      umur: "",
       alamat: "",
+      nomorTelepon: "",
     },
   });
 
   // Simulasi proses penyimpanan data
   async function onSubmit(data) {
     setIsSuccess(false);
+    setSubmitError("");
 
-    console.log("Data pengguna:", data);
+    try {
+      console.log("Data pengguna:", data);
 
-    await new Promise((resolve) => setTimeout(resolve, 1500));
+      await new Promise((resolve) => setTimeout(resolve, 1500));
 
-    setIsSuccess(true);
+      setIsSuccess(true);
+    } catch (error) {
+      console.error("Error saat menyimpan data pengguna:", error);
+      setSubmitError("Gagal menyimpan data pengguna.");
+    }
   }
 
   // Mengatur ulang seluruh input
   function handleReset() {
     reset();
     setIsSuccess(false);
+    setSubmitError("");
   }
 
   return (
@@ -55,59 +61,86 @@ function FormPengguna() {
       <section className="halaman-header">
         <span className="badge-kategori">React Hook Form + Zod</span>
         <h1 className="halaman-judul">Form Data Pengguna</h1>
-        <p className="subjudul-halaman">Contoh form validasi menggunakan React Hook Form dan Zod schema.</p>
+        <p className="subjudul-halaman">
+          Contoh form validasi menggunakan React Hook Form dan Zod schema.
+        </p>
       </section>
 
       <div className="kartu-modern" style={{ maxWidth: "520px", margin: "0 auto", padding: "30px" }}>
         {isSuccess && (
-          <div className="alert-sukses" style={{ marginBottom: "20px" }}>
+          <div className="alert-sukses" role="status" style={{ marginBottom: "20px" }}>
             ✅ <strong>Data pengguna berhasil disimpan!</strong>
+          </div>
+        )}
+
+        {submitError && (
+          <div className="alert-error" role="alert" style={{ marginBottom: "20px" }}>
+            ⚠️ {submitError}
           </div>
         )}
 
         <form
           onSubmit={handleSubmit(onSubmit)}
-          onChange={() => setIsSuccess(false)}
+          onChange={() => {
+            setIsSuccess(false);
+            setSubmitError("");
+          }}
           className="form-kontak"
+          noValidate
         >
           <div className="form-group">
-            <label>Nama Lengkap</label>
+            <label htmlFor="nama">Nama</label>
             <input
+              id="nama"
               type="text"
               placeholder="Masukkan nama"
               {...register("nama")}
             />
-            {errors.nama && <p style={{ color: "#ef4444", fontSize: "13px", margin: "4px 0 0" }}>{errors.nama.message}</p>}
+            <FieldError error={errors.nama} />
           </div>
 
           <div className="form-group">
-            <label>Email</label>
+            <label htmlFor="email">Email</label>
             <input
+              id="email"
               type="email"
               placeholder="Masukkan email"
               {...register("email")}
             />
-            {errors.email && <p style={{ color: "#ef4444", fontSize: "13px", margin: "4px 0 0" }}>{errors.email.message}</p>}
+            <FieldError error={errors.email} />
           </div>
 
           <div className="form-group">
-            <label>Usia</label>
+            <label htmlFor="umur">Umur</label>
             <input
+              id="umur"
               type="number"
-              placeholder="Masukkan usia"
-              {...register("usia")}
+              placeholder="Masukkan umur"
+              {...register("umur")}
             />
-            {errors.usia && <p style={{ color: "#ef4444", fontSize: "13px", margin: "4px 0 0" }}>{errors.usia.message}</p>}
+            <FieldError error={errors.umur} />
           </div>
 
           <div className="form-group">
-            <label>Alamat</label>
+            <label htmlFor="alamat">Alamat</label>
             <textarea
+              id="alamat"
               rows="3"
               placeholder="Masukkan alamat"
               {...register("alamat")}
             />
-            {errors.alamat && <p style={{ color: "#ef4444", fontSize: "13px", margin: "4px 0 0" }}>{errors.alamat.message}</p>}
+            <FieldError error={errors.alamat} />
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="nomorTelepon">Nomor Telepon</label>
+            <input
+              id="nomorTelepon"
+              type="tel"
+              placeholder="Contoh: 081234567890"
+              {...register("nomorTelepon")}
+            />
+            <FieldError error={errors.nomorTelepon} />
           </div>
 
           <div style={{ display: "flex", gap: "12px", marginTop: "8px" }}>
