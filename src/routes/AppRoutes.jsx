@@ -10,7 +10,7 @@ import Login from "../pages/login";
 import FormPengguna from "../pages/form/FormPengguna";
 import FormDasar from "../pages/form/FormDasar";
 import UserForm from "../pages/UserForm";
-import Users from "../pages/User";
+import UserManagement from "../UserManagement";
 import Dashboard from "../pages/dashboard/Dashboard";
 import Profile from "../pages/dashboard/Profile";
 import Setting from "../pages/dashboard/Setting";
@@ -76,7 +76,7 @@ function AppRoutes({
 
         <Route path="/user-form" element={<UserForm />} />
 
-        <Route path="/users" element={<Users />} />
+        <Route path="/users" element={<UserManagement />} />
 
         <Route
           path="/dashboard-old"
