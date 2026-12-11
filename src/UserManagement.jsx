@@ -14,6 +14,11 @@ function UserManagement() {
   const [search, setSearch] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
 
+  const [filterName, setFilterName] = useState("all");
+  const [sortOrder, setSortOrder] = useState("asc");
+
+  const [submittedSearch, setSubmittrdSearch] = useState("");
+
   const [editingUser, setEditingUser] = useState(null);
   const [formData, setFormData] = useState({
     name: "",
@@ -36,12 +41,18 @@ function UserManagement() {
   }, [search]);
 
   // Menyaring pengguna berdasarkan nama atau email
-  const keyword = debouncedSearch.trim().toLowerCase();
-  const filteredUsers = users.filter(
-    (user) =>
-      user.name.toLowerCase().includes(keyword) ||
-      user.email.toLowerCase().includes(keyword)
-  );
+  const filteredUsers = users.filter((user) => {
+  const matchesSearch =
+    user.name.toLowerCase().includes(keyword) ||
+    user.email.toLowerCase().includes(keyword);
+
+  const matchesFilter =
+    filterName === "all" ||
+    (filterName === "short" && user.name.length <= 5) ||
+    (filterName === "long" && user.name.length > 5);
+
+  return matchesSearch && matchesFilter;
+});
 
   // GET: mengambil data pengguna
   useEffect(() => {
@@ -80,7 +91,7 @@ function UserManagement() {
   // Submit form pencarian langsung tanpa menunggu delay debounce
   const handleSearch = (event) => {
     event.preventDefault();
-    setDebouncedSearch(search);
+    setSubmittrdSearch(search);
   };
 
   // Membuka form edit
@@ -291,6 +302,7 @@ function UserManagement() {
               onClick={() => {
                 setSearch("");
                 setDebouncedSearch("");
+                setSubmittrdSearch("");
               }}
             >
               Reset
