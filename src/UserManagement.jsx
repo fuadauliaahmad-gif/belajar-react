@@ -46,6 +46,17 @@ function UserManagement() {
     user.name.toLowerCase().includes(keyword) ||
     user.email.toLowerCase().includes(keyword);
 
+  const sortudUsers = [...filteredUsers].sort((a, b) => {
+    const nameA = a.name.toLowerCase();
+    const nameB = b.name.toLowerCase();
+    
+    if (sortOrder === "asc") {
+      return nameA.localeCompare(nameB);
+    }
+
+    return nameB.localeCompare(nameA);
+  });
+
   const matchesFilter =
     filterName === "all" ||
     (filterName === "short" && user.name.length <= 5) ||
@@ -295,6 +306,16 @@ function UserManagement() {
             Cari
           </button>
 
+          {/* Dropdown Sorting */}
+
+          <select
+            value={sortOrder}
+            onChange={(e) => setSortOrder(e.target.value)}
+>
+            <option value="asc">Nama A-Z</option>
+            <option value="desc">Nama Z-A</option>
+</select>
+
           {search && (
             <button
               type="button"
@@ -452,7 +473,7 @@ function UserManagement() {
               </thead>
 
               <tbody>
-                {filteredUsers.map((user) => (
+                {sortedUsers.map((user) => (
                   <tr
                     key={user.id}
                     style={{ borderBottom: "1px solid #262626" }}
